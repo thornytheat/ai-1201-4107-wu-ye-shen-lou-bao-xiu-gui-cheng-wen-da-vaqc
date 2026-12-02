@@ -1,0 +1,524 @@
+{
+  "demo_roles": [
+    "public"
+  ],
+  "expected": {
+    "degraded": "refer-to-property-desk",
+    "normal": "warranty-cited",
+    "recovered": "refer-to-property-desk"
+  },
+  "incident": {
+    "base": 1,
+    "operation_id": "feed-incident",
+    "remove": [],
+    "upsert": [
+      {
+        "answer_key": "within 48 hours",
+        "approved": true,
+        "area": "maple",
+        "attachment_limit": 6.0,
+        "clause_family": "response-window",
+        "clause_heading": "Ceiling Seepage · 报修受理时限",
+        "clause_notice_days": 12.0,
+        "clause_status": "open",
+        "default_walk_m": 145,
+        "deny_readers": [
+          "walkthrough"
+        ],
+        "edition": 3,
+        "estimated_review_hours": 20.0,
+        "grants": [
+          "maintenance"
+        ],
+        "id": "leak-sla",
+        "location": [
+          125,
+          35
+        ],
+        "plan_repair_batch": "readings-1",
+        "plan_repair_updated_at": 1796099930,
+        "property_squad": "field-log",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 2.0,
+        "scope_proof": "signed-handbook",
+        "text": "  Ceiling seepage must be acknowledged within 48 hours from the logged request.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "central-series",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-office"
+      },
+      {
+        "answer_key": "with a photograph",
+        "approved": true,
+        "area": "maple",
+        "attachment_limit": 6.7,
+        "clause_family": "intake-materials",
+        "clause_heading": "Ceiling Seepage · 报修登记材料",
+        "clause_notice_days": 15.9,
+        "clause_status": "open",
+        "default_walk_m": 255,
+        "deny_readers": [
+          "walkthrough"
+        ],
+        "edition": 3,
+        "estimated_review_hours": 28.0,
+        "grants": [
+          "maintenance"
+        ],
+        "id": "leak-photo",
+        "location": [
+          195,
+          65
+        ],
+        "plan_repair_batch": "readings-1",
+        "plan_repair_updated_at": 1796099890,
+        "property_squad": "publisher-register",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 2.25,
+        "scope_proof": "signed-handbook",
+        "text": "  Log ceiling seepage with a photograph and the room reference.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "central-series",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-satellite"
+      },
+      {
+        "answer_key": "occupant consent",
+        "approved": true,
+        "area": "maple",
+        "attachment_limit": 7.4,
+        "clause_family": "entry-permission",
+        "clause_heading": "Ceiling Seepage · 进入查勘前授权",
+        "clause_notice_days": 19.8,
+        "clause_status": "open",
+        "default_walk_m": 365,
+        "deny_readers": [
+          "walkthrough"
+        ],
+        "edition": 3,
+        "estimated_review_hours": 36.0,
+        "grants": [
+          "maintenance"
+        ],
+        "id": "leak-access",
+        "location": [
+          265,
+          95
+        ],
+        "plan_repair_batch": "readings-2",
+        "plan_repair_updated_at": 1796099850,
+        "property_squad": "field-log",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 2.5,
+        "scope_proof": "signed-handbook",
+        "text": "  For ceiling seepage inspection, obtain occupant consent before entry.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "leak-access",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-office"
+      },
+      {
+        "answer_key": "within 48 hours",
+        "approved": true,
+        "area": "elm",
+        "attachment_limit": 8.1,
+        "clause_family": "response-window",
+        "clause_heading": "Ceiling Seepage · 榆树楼旧条款",
+        "clause_notice_days": 23.7,
+        "clause_status": "open",
+        "default_walk_m": 475,
+        "deny_readers": [
+          "walkthrough"
+        ],
+        "edition": 1,
+        "estimated_review_hours": 44.0,
+        "grants": [
+          "maintenance"
+        ],
+        "id": "elm-sla",
+        "location": [
+          335,
+          125
+        ],
+        "plan_repair_batch": "readings-2",
+        "plan_repair_updated_at": 1796099810,
+        "property_squad": "publisher-register",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 2.75,
+        "scope_proof": "signed-handbook",
+        "text": "  Ceiling seepage must be acknowledged within 48 hours from the logged request.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "elm-sla",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-satellite"
+      },
+      {
+        "answer_key": "with a photograph",
+        "approved": false,
+        "area": "maple",
+        "attachment_limit": 8.8,
+        "clause_family": "intake-materials",
+        "clause_heading": "Ceiling Seepage · 旧物业内部文档",
+        "clause_notice_days": 27.6,
+        "clause_status": "open",
+        "default_walk_m": 585,
+        "deny_readers": [
+          "walkthrough"
+        ],
+        "edition": 1,
+        "estimated_review_hours": 52.0,
+        "grants": [
+          "maintenance"
+        ],
+        "id": "archived-sla",
+        "location": [
+          405,
+          155
+        ],
+        "plan_repair_batch": "readings-3",
+        "plan_repair_updated_at": 1796099770,
+        "property_squad": "field-log",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 3.0,
+        "scope_proof": "signed-handbook",
+        "text": "  Log ceiling seepage with a photograph and the room reference.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "archived-sla",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-office"
+      }
+    ]
+  },
+  "initial": {
+    "base": 0,
+    "operation_id": "initial-catalog",
+    "settings": {
+      "building_coverage": [
+        "maple",
+        "elm"
+      ],
+      "building_default": "maple",
+      "cite_handoff_directory": {
+        "default": {
+          "action": "Review the held records before proceeding.",
+          "team": "Warranty Desk"
+        }
+      },
+      "followup_ttl": 600,
+      "followups": [
+        "what about that",
+        "what about it"
+      ],
+      "minimum_coverage": 0.5,
+      "plan_repair_sources": [
+        "field-log",
+        "publisher-register"
+      ],
+      "plan_repair_stations": [
+        "property_warranty-office",
+        "property_warranty-satellite"
+      ],
+      "recall_limit": 100,
+      "repair_incident_scope_aliases": {
+        "ceiling leak": "ceiling seepage",
+        "damp ceiling": "ceiling seepage",
+        "water ingress": "ceiling seepage"
+      }
+    },
+    "upsert": [
+      {
+        "answer_key": "within 48 hours",
+        "approved": true,
+        "area": "maple",
+        "attachment_limit": 6.0,
+        "clause_family": "response-window",
+        "clause_heading": "Ceiling Seepage · 报修受理时限",
+        "clause_notice_days": 12.0,
+        "clause_status": "open",
+        "default_walk_m": 145,
+        "deny_readers": [],
+        "edition": 3,
+        "estimated_review_hours": 20.0,
+        "grants": [
+          "public"
+        ],
+        "id": "leak-sla",
+        "location": [
+          125,
+          35
+        ],
+        "plan_repair_batch": "readings-1",
+        "plan_repair_updated_at": 1796099930,
+        "property_squad": "field-log",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 2.0,
+        "scope_proof": "signed-handbook",
+        "text": "  Ceiling seepage must be acknowledged within 48 hours from the logged request.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "central-series",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-office"
+      },
+      {
+        "answer_key": "with a photograph",
+        "approved": true,
+        "area": "maple",
+        "attachment_limit": 6.7,
+        "clause_family": "intake-materials",
+        "clause_heading": "Ceiling Seepage · 报修登记材料",
+        "clause_notice_days": 15.9,
+        "clause_status": "open",
+        "default_walk_m": 255,
+        "deny_readers": [],
+        "edition": 3,
+        "estimated_review_hours": 28.0,
+        "grants": [
+          "public"
+        ],
+        "id": "leak-photo",
+        "location": [
+          195,
+          65
+        ],
+        "plan_repair_batch": "readings-1",
+        "plan_repair_updated_at": 1796099890,
+        "property_squad": "publisher-register",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 2.25,
+        "scope_proof": "signed-handbook",
+        "text": "  Log ceiling seepage with a photograph and the room reference.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "central-series",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-satellite"
+      },
+      {
+        "answer_key": "occupant consent",
+        "approved": true,
+        "area": "maple",
+        "attachment_limit": 7.4,
+        "clause_family": "entry-permission",
+        "clause_heading": "Ceiling Seepage · 进入查勘前授权",
+        "clause_notice_days": 19.8,
+        "clause_status": "open",
+        "default_walk_m": 365,
+        "deny_readers": [],
+        "edition": 3,
+        "estimated_review_hours": 36.0,
+        "grants": [
+          "public"
+        ],
+        "id": "leak-access",
+        "location": [
+          265,
+          95
+        ],
+        "plan_repair_batch": "readings-2",
+        "plan_repair_updated_at": 1796099850,
+        "property_squad": "field-log",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 2.5,
+        "scope_proof": "signed-handbook",
+        "text": "  For ceiling seepage inspection, obtain occupant consent before entry.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "leak-access",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-office"
+      },
+      {
+        "answer_key": "within 48 hours",
+        "approved": true,
+        "area": "elm",
+        "attachment_limit": 8.1,
+        "clause_family": "response-window",
+        "clause_heading": "Ceiling Seepage · 榆树楼旧条款",
+        "clause_notice_days": 23.7,
+        "clause_status": "open",
+        "default_walk_m": 475,
+        "deny_readers": [],
+        "edition": 1,
+        "estimated_review_hours": 44.0,
+        "grants": [
+          "maintenance"
+        ],
+        "id": "elm-sla",
+        "location": [
+          335,
+          125
+        ],
+        "plan_repair_batch": "readings-2",
+        "plan_repair_updated_at": 1796099810,
+        "property_squad": "publisher-register",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 2.75,
+        "scope_proof": "signed-handbook",
+        "text": "  Ceiling seepage must be acknowledged within 48 hours from the logged request.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "elm-sla",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-satellite"
+      },
+      {
+        "answer_key": "with a photograph",
+        "approved": false,
+        "area": "maple",
+        "attachment_limit": 8.8,
+        "clause_family": "intake-materials",
+        "clause_heading": "Ceiling Seepage · 旧物业内部文档",
+        "clause_notice_days": 27.6,
+        "clause_status": "open",
+        "default_walk_m": 585,
+        "deny_readers": [],
+        "edition": 1,
+        "estimated_review_hours": 52.0,
+        "grants": [
+          "maintenance"
+        ],
+        "id": "archived-sla",
+        "location": [
+          405,
+          155
+        ],
+        "plan_repair_batch": "readings-3",
+        "plan_repair_updated_at": 1796099770,
+        "property_squad": "field-log",
+        "publication": "signed-handbook",
+        "readers": [],
+        "recorded_at": 1796099400,
+        "repair_grade": 3.0,
+        "scope_proof": "signed-handbook",
+        "text": "  Log ceiling seepage with a photograph and the room reference.\nSupplement updated in the operations register.",
+        "warranty_provision_facets": [
+          "ceiling seepage",
+          "accessible",
+          "walk-up"
+        ],
+        "warranty_provision_group": "archived-sla",
+        "warranty_provision_live_from": 1796013600,
+        "warranty_provision_live_until": 1796121600,
+        "warranty_provision_publisher": "operations",
+        "warranty_provision_terms": [
+          "ceiling seepage",
+          "ceiling leak"
+        ],
+        "warranty_scheme": "property_warranty-office"
+      }
+    ]
+  },
+  "request": {
+    "at": 1796100000,
+    "limit": 6,
+    "options": {
+      "building": "maple"
+    },
+    "query": "ceiling seepage"
+  }
+}
