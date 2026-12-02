@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from hashlib import sha256
 
+from ..building_rollout.contracts import RolloutSpec, read_rollout_spec
 from ..contracts import Rejected, encode, identifier, integer, object_value, words
 
 
@@ -12,11 +13,16 @@ class WarrantyProvisionAmendment:
     withdrawals: tuple[str, ...]
     revocations: tuple[str, ...]
     clause_rules: dict
+    rollout: RolloutSpec | None = None
 
     @classmethod
     def from_body(cls, clause_request_body):
         clause_request_body = object_value(clause_request_body, 'publication')
-        unknown = clause_request_body.keys() - {'base', 'operation_id', 'upsert', 'remove', 'ban', 'settings'}
+        unknown = clause_request_body.keys() - {
+            'base', 'operation_id', 'upsert', 'remove', 'ban', 'settings',
+            'rollout', 'building_rollout', 'rollout_plan', 'pair_rollout', 'building_rollouts',
+            'pairs', 'clause_pairs', 'pair_set', 'building_pairs', 'rollouts', 'buildings',
+        }
         if unknown:
             raise Rejected('unknown-fields', 'unsupported publication fields: ' + ', '.join(sorted(unknown)))
         warranty_provision_records = clause_request_body.get('upsert', [])
@@ -38,8 +44,9 @@ class WarrantyProvisionAmendment:
         for warranty_provision in warranty_provision_records:
             if any(key.startswith('_') for key in warranty_provision):
                 raise Rejected('invalid-rows', 'internal row fields are reserved')
+        rollout = read_rollout_spec(clause_request_body)
         return cls(integer(clause_request_body.get('base'), 'base'), identifier(clause_request_body.get('operation_id'), 'operation_id'),
-                   tuple(warranty_provision_records), withdrawn, banned, clause_rules)
+                   tuple(warranty_provision_records), withdrawn, banned, clause_rules, rollout)
 
 
 def clause_fingerprint(value):

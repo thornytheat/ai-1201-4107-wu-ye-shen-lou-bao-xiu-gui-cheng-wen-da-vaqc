@@ -25,6 +25,13 @@ CREATE TABLE IF NOT EXISTS issued (
   request TEXT PRIMARY KEY, principal TEXT NOT NULL, content TEXT NOT NULL,
   evaluated_head INTEGER NOT NULL, statement TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS building_releases (
+  building TEXT PRIMARY KEY,
+  release INTEGER NOT NULL,
+  state TEXT NOT NULL,
+  operation_id TEXT NOT NULL,
+  reasons TEXT NOT NULL DEFAULT '[]'
+);
 INSERT OR IGNORE INTO releases VALUES (0, NULL, '{}');
 """
 
@@ -95,3 +102,22 @@ def load_clause_release(db, clause_number, clause_head_version):
         inverted[term][key] = frequency
     valid = {key: decode(blob) for key, blob in db.execute('SELECT object_key,data FROM latest_objects')}
     return WarrantyProvisionEdition(clause_number, clause_head_version, rules, warranty_provision_records, dict(inverted), valid, load_clause_policy(db, clause_head_version))
+
+
+def load_building_releases(db):
+    """Return the persisted per-building enabled-release pointers."""
+    rows = db.execute('SELECT building, release, state, operation_id, reasons FROM building_releases').fetchall()
+    return {building: {'release': release, 'state': state, 'operation_id': operation_id,
+                       'reasons': decode(reasons)}
+            for building, release, state, operation_id, reasons in rows}
+
+
+def apply_building_decisions(db, adjudication):
+    """Upsert the adjudication's building pointers inside the publish transaction."""
+    for decision in adjudication.decisions:
+        db.execute(
+            'INSERT INTO building_releases (building, release, state, operation_id, reasons) '
+            'VALUES (?,?,?,?,?) ON CONFLICT(building) DO UPDATE SET release=excluded.release, '
+            'state=excluded.state, operation_id=excluded.operation_id, reasons=excluded.reasons',
+            (decision.building, decision.release, decision.state, adjudication.operation_id,
+             encode(list(decision.reasons))))

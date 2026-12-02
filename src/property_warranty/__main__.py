@@ -1,4 +1,4 @@
-from argparse import ArgumentParser
+from argparse import ArgumentParser, SUPPRESS
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -37,16 +37,26 @@ def arguments():
     parser.add_argument('--subject', default='local-reader', help='trusted local caller identity')
     parser.add_argument('--role', action='append', default=[], help='trusted local caller role (repeatable)')
     sub = parser.add_subparsers(dest='command', required=True)
+
+    def add_db(verb_parser):
+        verb_parser.add_argument('--db', default=SUPPRESS, help='SQLite state file')
+
     for verb in ('request', 'publish', 'rollback') + (('exposure',) if CLAUSE_EXPOSURE_ENABLED else ()):
-        sub.add_parser(verb).add_argument('input', help='JSON path, or - for stdin')
+        verb_parser = sub.add_parser(verb)
+        verb_parser.add_argument('input', help='JSON path, or - for stdin')
+        add_db(verb_parser)
     for verb in ('seed', 'demo'):
-        sub.add_parser(verb).add_argument('--sample', default=DEFAULT_BOOK)
-    sub.add_parser('health')
-    sub.add_parser('routes')
+        book_parser = sub.add_parser(verb)
+        book_parser.add_argument('--sample', default=DEFAULT_BOOK)
+        add_db(book_parser)
+    for verb in ('health', 'routes', 'buildings'):
+        verb_parser = sub.add_parser(verb)
+        add_db(verb_parser)
     serve = sub.add_parser('serve')
     serve.add_argument('--host', default='127.0.0.1')
     serve.add_argument('--port', type=int, default=8080)
     serve.add_argument('--seed', help='publish the sample data before serving')
+    add_db(serve)
     return parser.parse_args()
 
 
@@ -75,6 +85,8 @@ def main():
             emit(api.seed(args.sample))
         elif args.command == 'health':
             emit(api.health())
+        elif args.command == 'buildings':
+            emit(api.building_status())
         else:
             clause_request_body = decode(sys.stdin.read() if args.input == '-' else Path(args.input).read_text(encoding='utf-8'))
             handlers = {'request': lambda: api.search(clause_request_body, actor), 'publish': lambda: api.clause_registry.publish(clause_request_body),

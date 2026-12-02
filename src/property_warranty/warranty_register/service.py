@@ -1,6 +1,11 @@
+from dataclasses import replace
+
+from ..building_rollout.adjudication import adjudicate_rollout, rollout_has_pair_tags
 from ..contracts import Rejected, decode, encode, identifier, integer, object_value
 from .contracts import WarrantyProvisionAmendment, clause_fingerprint
-from .index_storage import ChainDB, update_warranty_provision_records, load_clause_release, load_clause_policy, latest_clause_release
+from .index_storage import (ChainDB, update_warranty_provision_records, load_clause_release,
+                            load_clause_policy, latest_clause_release,
+                            load_building_releases, apply_building_decisions)
 
 
 def replay_command(db, key, clause_payload):
@@ -58,12 +63,40 @@ class WarrantyProvisionRegister:
             effective = load_clause_policy(store, current_clause) | clause_entry.clause_rules
             if self.validate is not None:
                 self.validate(effective)
+            rollout = None
+            if clause_entry.rollout is not None or rollout_has_pair_tags(clause_entry.upserts):
+                pointers = {building: row['release'] for building, row in load_building_releases(store).items()}
+                rollout = adjudicate_rollout(
+                    upserts=clause_entry.upserts, rollout=clause_entry.rollout,
+                    coverage=effective.get('building_coverage', []),
+                    pointers=pointers, base_release=current_clause,
+                    new_release=current_clause + 1,
+                    operation_id=clause_entry.operation_id)
             removed = clause_entry.withdrawals + clause_entry.revocations
             clause_blocked = removed if self.permanent else clause_entry.revocations
             metrics = {'upserted': len(clause_entry.upserts), 'withdrawn': len(clause_entry.withdrawals), 'retired': len(clause_blocked)}
+            if rollout is not None:
+                metrics['rollout'] = rollout.as_dict()
+                metrics['building_releases'] = dict(sorted(rollout.building_releases.items()))
             clause_record = branch_clause_release(store, current_clause, current_clause, command, clause_entry.operation_id, metrics, effective)
             update_warranty_provision_records(store, clause_record['revision'], clause_entry.upserts, removed, clause_blocked, self.compile_terms)
+            if rollout is not None:
+                apply_building_decisions(store, rollout)
             return clause_record
+
+    def building_rollout_status(self):
+        with self.chain.open_clause_transaction() as store:
+            head = latest_clause_release(store)
+            pointers = load_building_releases(store)
+            return {'release': head, 'building_releases': pointers,
+                    'enabled_buildings': tuple(sorted(b for b, row in pointers.items() if row['state'] == 'enabled')),
+                    'held_buildings': tuple(sorted(b for b, row in pointers.items() if row['state'] == 'held'))}
+
+    def building_release_for(self, building):
+        if not isinstance(building, str) or not building.strip():
+            return None
+        with self.chain.open_clause_transaction() as store:
+            return load_building_releases(store).get(building.strip().casefold())
 
     def rollback(self, clause_request_body):
         transfer = object_value(clause_request_body, 'rollback')
@@ -90,6 +123,18 @@ class WarrantyProvisionRegister:
             if not clause_head:
                 raise Rejected('catalog-empty', 'No changes have been published yet', 503)
             clause_version = clause_head if repair_incident_scope.clause_edition_id is None else repair_incident_scope.clause_edition_id
+            building_pointer = None
+            if repair_incident_scope.clause_edition_id is None:
+                building = resolve_query_building(repair_incident_scope.options,
+                                                   load_clause_policy(store, clause_head))
+                pointer = load_building_releases(store).get(building) if building else None
+                if pointer is not None:
+                    clause_version = pointer['release']
+                    building_pointer = clause_version
+                elif 'building_release' in repair_incident_scope.options:
+                    clause_version = integer(repair_incident_scope.options['building_release'],
+                                             'building_release', 1)
+                    building_pointer = clause_version
             former = store.execute('SELECT principal,content,evaluated_head,statement FROM issued WHERE request=?',
                                    (repair_incident_scope.clause_token,)).fetchone()
             if former is not None:
@@ -101,6 +146,30 @@ class WarrantyProvisionRegister:
                 previous = store.execute('SELECT statement FROM issued WHERE request=? AND principal=?',
                                          (repair_incident_scope.previous, reader)).fetchone()
                 parent = decode(previous[0]) if previous else None
-            statement = evaluate_clause(load_clause_release(store, clause_version, clause_head), None, parent)
+            clause_edition = load_clause_release(store, clause_version, clause_head)
+            if building_pointer is not None and repair_incident_scope.clause_edition_id is None \
+                    and repair_incident_scope.options.get('building_release') is None:
+                # A building pinned by adjudication is served its own release as a
+                # complete catalog: its rows, grants and rule settings are the ones
+                # that were enabled, so the global latest-object authority and the
+                # head policy cannot silently supersede the previous caliber of a
+                # held building (the shared-new-name contamination trap).
+                clause_edition = replace(
+                    clause_edition,
+                    authority={record['id']: record for record in clause_edition.warranty_provision_records},
+                    live_settings=clause_edition.clause_rules,
+                    building_pointer=building_pointer)
+            elif building_pointer is not None:
+                clause_edition = replace(clause_edition, building_pointer=building_pointer)
+            statement = evaluate_clause(clause_edition, None, parent)
             store.execute('INSERT INTO issued VALUES (?,?,?,?,?)', (repair_incident_scope.clause_token, reader, clause_payload, clause_head, encode(statement)))
         return statement
+
+
+def resolve_query_building(options, head_rules):
+    raw = options.get('building') if isinstance(options, dict) else None
+    if not isinstance(raw, str) or not raw.strip():
+        raw = head_rules.get('building_default', '')
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    return raw.strip().casefold()

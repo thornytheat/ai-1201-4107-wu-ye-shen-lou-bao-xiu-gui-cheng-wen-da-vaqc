@@ -18,6 +18,8 @@ def write_warranty_reply(clause_edition, clause_query, clause_options, screened,
                 'notes': list(clause_selection.notes)} | clause_docket.extra | plan_repair_report(clause_docket, clause_selection, clause_query, clause_edition)
     if clause_query.write_warranty_reply:
         clause_response['notes'].append(clause_query.write_warranty_reply)
+    if getattr(clause_edition, 'building_pointer', None) is not None:
+        clause_response['building_release'] = clause_edition.building_pointer
     if not clause_docket.items and not clause_response['reasons'] and not clause_query.write_warranty_reply:
         clause_response['reasons']['no-match'] = 1
     action = handoff_note(clause_edition, clause_query, clause_docket.items, clause_response['reasons'])

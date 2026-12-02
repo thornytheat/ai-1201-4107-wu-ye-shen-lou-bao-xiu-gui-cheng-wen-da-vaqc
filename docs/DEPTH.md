@@ -15,6 +15,7 @@
 | M5 生效证据提取 | 生效证据提取 | `/api/warranty/answer` | `src/property_warranty/warranty_evidence/contracts.py` `src/property_warranty/warranty_evidence/observations.py` `src/property_warranty/warranty_evidence/service.py` | `tests/test_warranty_evidence.py` |
 | M6 证据优选 | 证据优选 | `/api/warranty/answer` | `src/property_warranty/clause_selection/contracts.py` `src/property_warranty/clause_selection/selection.py` `src/property_warranty/clause_selection/service.py` | `tests/test_clause_selection.py` |
 | M7 保修回复 | 保修回复 | `/api/warranty/answer` | `src/property_warranty/warranty_reply/contracts.py` `src/property_warranty/warranty_reply/receipt.py` `src/property_warranty/warranty_reply/service.py` | `tests/test_warranty_reply.py` |
+| M8 楼栋换版裁定 | 配对条款逐楼栋启用裁定 | `/api/releases` `/api/buildings` | `src/property_warranty/building_rollout/contracts.py` `src/property_warranty/building_rollout/adjudication.py` `src/property_warranty/warranty_register/service.py` | `tests/test_building_rollout.py` |
 
 ## 边界条件与证据
 
@@ -27,3 +28,7 @@
 | TRAP-42 | 观察数据发生在请求以后 | 未来记录抬高线上值 | 观测和接收时间同时对齐 | `src/property_warranty/warranty_evidence/observations.py` | `tests/test_warranty_evidence.py::TestOperationalSignals::test_invalid_source_clock_is_excluded` |
 | TRAP-32 | 无效排序数值 | NaN 破坏顺序和 JSON | 在排序前拦截非有限值 | `src/property_warranty/clause_selection/selection.py` | `tests/test_clause_selection.py::TestLiveSelection::test_irrelevant_numeric_outlier_does_not_propagate` |
 | TRAP-19 | 异常发布中的业务前置条件 | 按正常流程继续下发项目 | 输出领域兜底或对应经核验的备用估算 | `src/property_warranty/warranty_reply/receipt.py` | `tests/test_warranty_reply.py::TestIssuedResult::test_malformed_input_yields_an_auditable_fallback` |
+| ROLLOUT-1 | 配对条款一条未核准 | 整批换版被误判为全部失败或全部生效 | 逐对核对核准状态，未过楼栋 `held` 并保留上一启用版，已过楼栋照常 `enabled` | `src/property_warranty/building_rollout/adjudication.py` | `tests/test_building_rollout.py::TestAdjudicationReceipt::test_publish_result_reconciles_with_building_enablement` |
+| ROLLOUT-2 | 两楼共用新叫法，单楼启用波及他楼口径 | 全局别名/最新对象权威把暂扣楼栋切到新规 | 查询按楼栋指针解析发布，并以该版自身记录、授权与规则构造视图 | `src/property_warranty/warranty_register/service.py` | `tests/test_building_rollout.py::TestBuildingScopedAnswers::test_shared_new_name_cannot_change_jia_caliber` |
+| ROLLOUT-3 | 发布回执丢失后重试 | 同一批重复生效、指针重复推进 | `operation_id` 冻结回执，裁定与 `building_releases` 写入同一事务，重放返回同一回执 | `src/property_warranty/warranty_register/service.py` | `tests/test_building_rollout.py::TestAdjudicationReceipt::test_retry_with_lost_receipt_applies_batch_once` |
+| ROLLOUT-4 | 未参加修订楼栋 | 新别名/新行改变原问法结果 | 覆盖名册中未参与楼栋 `pinned` 到原发布，原问法命中原条款 | `src/property_warranty/building_rollout/adjudication.py` | `tests/test_building_rollout.py::TestBuildingScopedAnswers::test_non_participating_bing_still_finds_original_clause` |

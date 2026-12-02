@@ -15,3 +15,7 @@
 持久化采用SQLite WAL 增量链和逐记录倒排变更。`base` 控制预期版本，`operation_id` 使写入可重试。`upsert` 写入完整行，`remove` 从目录中撤下，`ban` 是不可由回滚恢复的撤销。`settings` 是合并进版本配置的完整顶层字段集合。普通有效窗口统一使用左闭右开区间。`POST /api/rollbacks` 需要 `base`、`to` 与 `operation_id`，回滚生成新版本。
 
 `GET /healthz` 返回就绪状态和版本。`GET /routes` 返回已启用接口。读取请求须用 `application/json`，变更通过环境变量配置的操作员凭据授权。成功为 200，校验错误包含 `error` 与 `message`，过期游标和状态冲突为 409。
+
+## 楼栋启用裁定
+
+发布体可携带 `rollout` 清单（或在行上使用 `clause_pair`/`clause_pair_role` 标签）声明每楼栋的受理（`intake`）与免责（`disclaimer`）配对。发布在同一事务内逐对核对角色行存在且 `approved is true`：全部通过的楼栋把 `building_releases` 指针推进到本次发布；存在未核准/缺失角色的楼栋裁定为 `held`，指针停在上一启用发布；`building_coverage` 中未参与的楼栋裁定为 `pinned`。发布回执新增 `rollout`（含 `state`、`enabled_buildings`、`held_buildings`、`decisions`）与 `building_releases` 映射；`operation_id` 重放返回同一回执。查询未显式带 `revision` 时按 `options.building` 解析楼栋指针，并用该发布自身的记录、授权与规则作答，回复附带 `building_release`；显式 `revision` 优先。`GET /api/buildings` 与 `/healthz.building_releases` 暴露当前指针。详见 [ROLLOUT.md](ROLLOUT.md)。

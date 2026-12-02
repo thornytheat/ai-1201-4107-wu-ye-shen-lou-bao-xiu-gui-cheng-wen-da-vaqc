@@ -22,7 +22,12 @@ class WarrantyProvisionDesk:
 
     def health(self):
         clause_edition_id = self.clause_registry.current_clause()
-        return {'service': PACKAGE, 'status': 'ready' if clause_edition_id else 'waiting-for-catalog', 'release': clause_edition_id}
+        return {'service': PACKAGE, 'status': 'ready' if clause_edition_id else 'waiting-for-catalog',
+                'release': clause_edition_id,
+                'building_releases': self.clause_registry.building_rollout_status()['building_releases']}
+
+    def building_status(self):
+        return self.clause_registry.building_rollout_status()
 
     def seed(self, path):
         bundle = decode(Path(path).read_text(encoding='utf-8'))

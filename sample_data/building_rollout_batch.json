@@ -1,0 +1,243 @@
+{
+  "base": 1,
+  "operation_id": "rollout-new-repair-names-batch-001",
+  "rollout": {
+    "batch_id": "new-repair-names-2026-12-02",
+    "pairs": [
+      {
+        "pair_id": "jia-repair-pair",
+        "building": "jia",
+        "roles": {
+          "intake": "jia-intake-v2",
+          "disclaimer": "jia-disclaimer-v2"
+        }
+      },
+      {
+        "pair_id": "yi-repair-pair",
+        "building": "yi",
+        "roles": {
+          "intake": "yi-intake-v2",
+          "disclaimer": "yi-disclaimer-v2"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "building_coverage": [
+      "jia",
+      "yi",
+      "bing"
+    ],
+    "building_default": "jia",
+    "minimum_coverage": 0.34,
+    "minimum_citation_score": 0.5,
+    "recall_limit": 100,
+    "followup_ttl": 600,
+    "cite_handoff_directory": {
+      "default": {
+        "team": "Property Warranty Desk",
+        "action": "Refer the repair to the property warranty desk."
+      }
+    },
+    "repair_incident_scope_aliases": {
+      "维修报事": "leak repair report",
+      "报修": "leak repair intake",
+      "夜间报修": "urgent leak intake tonight",
+      "晚间渗漏报修": "urgent leak intake tonight"
+    }
+  },
+  "upsert": [
+    {
+      "id": "jia-intake-v2",
+      "area": "jia",
+      "approved": true,
+      "clause_pair": "jia-repair-pair",
+      "clause_pair_role": "intake",
+      "clause_family": "jia-intake",
+      "clause_heading": "Jia Seepage · 甲楼夜间报修受理（新版待配对核准）",
+      "clause_status": "open",
+      "edition": 2,
+      "answer_key": "within 6 hours",
+      "publication": "signed-handbook",
+      "publication_kind": "operative",
+      "text": "Jia building urgent leak intake tonight accepts the revised leakage repair request within 6 hours.\nThis new intake wording only becomes the Jia caliber after the paired disclaimer is approved.",
+      "warranty_provision_terms": [
+        "jia urgent repair",
+        "夜间报修",
+        "urgent leak intake tonight",
+        "within 6 hours"
+      ],
+      "warranty_provision_facets": [
+        "ceiling seepage",
+        "walk-up"
+      ],
+      "warranty_provision_group": "jia-series",
+      "warranty_scheme": "property_warranty-office",
+      "warranty_provision_publisher": "operations",
+      "warranty_provision_live_from": 1796013600,
+      "warranty_provision_live_until": 1796121600,
+      "recorded_at": 1796099600,
+      "plan_repair_batch": "readings-3",
+      "plan_repair_updated_at": 1796099800,
+      "clause_notice_days": 6.0,
+      "repair_grade": 3.0,
+      "attachment_limit": 9.0,
+      "estimated_review_hours": 12.0,
+      "default_walk_m": 120,
+      "grants": [
+        "public"
+      ],
+      "readers": [],
+      "deny_readers": [],
+      "property_squad": "field-log",
+      "scope_proof": "signed-handbook",
+      "location": [
+        14,
+        46
+      ]
+    },
+    {
+      "id": "jia-disclaimer-v2",
+      "area": "jia",
+      "approved": false,
+      "clause_pair": "jia-repair-pair",
+      "clause_pair_role": "disclaimer",
+      "clause_family": "jia-disclaimer",
+      "clause_heading": "Jia Seepage · 甲楼新版免责条款（未核准）",
+      "clause_status": "open",
+      "edition": 2,
+      "answer_key": "new owner exemption",
+      "publication": "signed-handbook",
+      "publication_kind": "operative",
+      "text": "Jia building revised urgent leak disclaimer grants new owner exemption only after ratification.\nApproval is still pending for this disclaimer clause.",
+      "warranty_provision_terms": [
+        "jia disclaimer new",
+        "夜间报修",
+        "new owner exemption"
+      ],
+      "warranty_provision_facets": [
+        "ceiling seepage"
+      ],
+      "warranty_provision_group": "jia-series",
+      "warranty_scheme": "property_warranty-office",
+      "warranty_provision_publisher": "operations",
+      "warranty_provision_live_from": 1796013600,
+      "warranty_provision_live_until": 1796121600,
+      "recorded_at": 1796099600,
+      "plan_repair_batch": "readings-3",
+      "plan_repair_updated_at": 1796099790,
+      "clause_notice_days": 8.0,
+      "repair_grade": 3.2,
+      "attachment_limit": 9.4,
+      "estimated_review_hours": 14.0,
+      "default_walk_m": 130,
+      "grants": [
+        "public"
+      ],
+      "readers": [],
+      "deny_readers": [],
+      "property_squad": "field-log",
+      "scope_proof": "signed-handbook",
+      "location": [
+        20,
+        52
+      ]
+    },
+    {
+      "id": "yi-intake-v2",
+      "area": "yi",
+      "approved": true,
+      "clause_pair": "yi-repair-pair",
+      "clause_pair_role": "intake",
+      "clause_family": "yi-intake",
+      "clause_heading": "Yi Seepage · 乙楼夜间报修受理（新规今晚生效）",
+      "clause_status": "open",
+      "edition": 2,
+      "answer_key": "within 2 hours tonight",
+      "publication": "signed-handbook",
+      "publication_kind": "operative",
+      "text": "Yi building urgent leak intake tonight must accept the leakage repair request within 2 hours tonight.\nThe paired intake and disclaimer clauses are both approved for tonight's repair duty.",
+      "warranty_provision_terms": [
+        "yi urgent repair",
+        "夜间报修",
+        "urgent leak intake tonight",
+        "within 2 hours tonight"
+      ],
+      "warranty_provision_facets": [
+        "ceiling seepage",
+        "walk-up"
+      ],
+      "warranty_provision_group": "yi-series",
+      "warranty_scheme": "property_warranty-satellite",
+      "warranty_provision_publisher": "operations",
+      "warranty_provision_live_from": 1796013600,
+      "warranty_provision_live_until": 1796121600,
+      "recorded_at": 1796099600,
+      "plan_repair_batch": "readings-3",
+      "plan_repair_updated_at": 1796099780,
+      "clause_notice_days": 4.0,
+      "repair_grade": 3.4,
+      "attachment_limit": 10.0,
+      "estimated_review_hours": 8.0,
+      "default_walk_m": 90,
+      "grants": [
+        "public"
+      ],
+      "readers": [],
+      "deny_readers": [],
+      "property_squad": "publisher-register",
+      "scope_proof": "signed-handbook",
+      "location": [
+        54,
+        78
+      ]
+    },
+    {
+      "id": "yi-disclaimer-v2",
+      "area": "yi",
+      "approved": true,
+      "clause_pair": "yi-repair-pair",
+      "clause_pair_role": "disclaimer",
+      "clause_family": "yi-disclaimer",
+      "clause_heading": "Yi Seepage · 乙楼新版免责条款（已核准）",
+      "clause_status": "open",
+      "edition": 2,
+      "answer_key": "signed waiver",
+      "publication": "signed-handbook",
+      "publication_kind": "operative",
+      "text": "Yi building urgent leak intake tonight is covered by the signed waiver disclaimer for approved pairs.",
+      "warranty_provision_terms": [
+        "yi disclaimer new",
+        "夜间报修",
+        "signed waiver"
+      ],
+      "warranty_provision_facets": [
+        "ceiling seepage"
+      ],
+      "warranty_provision_group": "yi-series",
+      "warranty_scheme": "property_warranty-satellite",
+      "warranty_provision_publisher": "operations",
+      "warranty_provision_live_from": 1796013600,
+      "warranty_provision_live_until": 1796121600,
+      "recorded_at": 1796099600,
+      "plan_repair_batch": "readings-3",
+      "plan_repair_updated_at": 1796099770,
+      "clause_notice_days": 5.0,
+      "repair_grade": 3.6,
+      "attachment_limit": 10.4,
+      "estimated_review_hours": 10.0,
+      "default_walk_m": 96,
+      "grants": [
+        "public"
+      ],
+      "readers": [],
+      "deny_readers": [],
+      "property_squad": "publisher-register",
+      "scope_proof": "signed-handbook",
+      "location": [
+        60,
+        84
+      ]
+    }
+  ]
+}

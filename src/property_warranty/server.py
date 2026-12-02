@@ -11,6 +11,8 @@ from .portal import CLAUSE_EXPOSURE_ENABLED, CLAUSE_LOOKUP
 
 CLAUSE_PUBLISH = '/api/releases'
 CLAUSE_REVERT = '/api/rollbacks'
+BUILDING_ROLLOUTS = '/api/buildings'
+BUILDING_RELEASES = '/api/building-releases'
 EXPOSURE_PATH = '/api/exposures'
 MAX_BODY = 2 * 1024 * 1024
 
@@ -49,7 +51,8 @@ class Credentials:
 
 
 def routes():
-    clause_channels = {'GET': ['/healthz', '/routes'], 'POST': [CLAUSE_LOOKUP, CLAUSE_PUBLISH, CLAUSE_REVERT]}
+    clause_channels = {'GET': ['/healthz', '/routes', BUILDING_ROLLOUTS, BUILDING_RELEASES],
+                       'POST': [CLAUSE_LOOKUP, CLAUSE_PUBLISH, CLAUSE_REVERT]}
     if CLAUSE_EXPOSURE_ENABLED:
         clause_channels['POST'].append(EXPOSURE_PATH)
     return clause_channels
@@ -106,7 +109,12 @@ class Handler(BaseHTTPRequestHandler):
                 raise Rejected('unknown-route', 'route is unavailable', 404)
             actor = self.credentials.identify(self.headers.get('Authorization'))
             if method == 'GET':
-                clause_response = self.portal.health() if path == '/healthz' else {'routes': routes()}
+                if path == '/healthz':
+                    clause_response = self.portal.health()
+                elif path in (BUILDING_ROLLOUTS, BUILDING_RELEASES):
+                    clause_response = self.portal.building_status()
+                else:
+                    clause_response = {'routes': routes()}
             else:
                 mutates = path != CLAUSE_LOOKUP
                 if mutates and not actor.administrator:
